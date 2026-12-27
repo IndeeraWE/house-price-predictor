@@ -1,0 +1,8 @@
+# Everything the API needs at runtime.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pandas>=2.2,<3.0
+joblib>=1.4,<2.0
+# Pinned exactly: a saved model should be loaded by the version that saved it.
+# After changing this, run "python -m ml.train" again.
+scikit-learn==1.7.2

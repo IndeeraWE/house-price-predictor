@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded training data (ml/train.py fetches it again when needed)
+backend/data/
+
+# Node
+node_modules/
+dist/
+
+# Local configuration
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

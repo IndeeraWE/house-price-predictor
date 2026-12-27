@@ -1,0 +1,46 @@
+{
+  "model_name": "HistGradientBoostingRegressor",
+  "dataset": "California Housing (1990 US census)",
+  "trained_at": "2026-12-27T16:01:23+00:00",
+  "sklearn_version": "1.7.2",
+  "train_rows": 16512,
+  "test_rows": 4128,
+  "r2": 0.8471,
+  "mae_usd": 29625,
+  "rmse_usd": 44757,
+  "baseline_mae_usd": 90607,
+  "feature_importance": [
+    {
+      "feature": "Latitude",
+      "importance": 0.907
+    },
+    {
+      "feature": "Longitude",
+      "importance": 0.7663
+    },
+    {
+      "feature": "MedInc",
+      "importance": 0.4456
+    },
+    {
+      "feature": "AveOccup",
+      "importance": 0.1512
+    },
+    {
+      "feature": "AveRooms",
+      "importance": 0.0598
+    },
+    {
+      "feature": "HouseAge",
+      "importance": 0.0417
+    },
+    {
+      "feature": "Population",
+      "importance": 0.0087
+    },
+    {
+      "feature": "AveBedrms",
+      "importance": 0.006
+    }
+  ]
+}
