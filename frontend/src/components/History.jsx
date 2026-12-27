@@ -5,8 +5,8 @@ export default function History({ entries, onClear }) {
   if (entries.length === 0) return null;
 
   return (
-    <section className="card">
-      <div className="card-header">
+    <section>
+      <div className="section-header">
         <h2>Your predictions</h2>
         <button type="button" className="secondary" onClick={onClear}>
           Clear all

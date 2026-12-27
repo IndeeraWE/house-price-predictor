@@ -13,7 +13,7 @@ export default function ModelInfo() {
   }, []);
 
   return (
-    <section className="card">
+    <section>
       <h2>About the model</h2>
       {error && <p className="error">{error}</p>}
       {!info && !error && <p className="muted">Loading…</p>}
@@ -27,40 +27,62 @@ function Details({ info }) {
 
   return (
     <>
-      <p className="muted">
+      <p className="muted intro">
         {info.model_name}, trained on {info.train_rows.toLocaleString("en-US")} neighbourhoods
         from {info.dataset} and tested on {info.test_rows.toLocaleString("en-US")} others.
+        Its R² score is {info.r2.toFixed(2)}, where 1 is perfect.
       </p>
 
-      <dl className="stats">
+      <div className="charts">
         <div>
-          <dt>Average error</dt>
-          <dd>{formatUsd(info.mae_usd)}</dd>
+          <h3>How far off it is</h3>
+          <p className="muted">Average error on neighbourhoods it never saw. Shorter is better.</p>
+          <Bars
+            rows={[
+              { label: "This model", value: info.mae_usd, text: formatUsd(info.mae_usd) },
+              {
+                label: "Always guessing the average",
+                value: info.baseline_mae_usd,
+                text: formatUsd(info.baseline_mae_usd),
+                quiet: true,
+              },
+            ]}
+            largest={info.baseline_mae_usd}
+          />
         </div>
         <div>
-          <dt>Error when always guessing the average price</dt>
-          <dd>{formatUsd(info.baseline_mae_usd)}</dd>
+          <h3>What it relies on</h3>
+          <p className="muted">How much the R² score drops when one input is shuffled.</p>
+          <Bars
+            rows={info.feature_importance.map(({ feature, importance }) => ({
+              label: FEATURE_LABELS[feature],
+              value: importance,
+              text: importance.toFixed(2),
+            }))}
+            largest={largest}
+          />
         </div>
-        <div>
-          <dt>R² score (1 is perfect)</dt>
-          <dd>{info.r2.toFixed(2)}</dd>
-        </div>
-      </dl>
-
-      <h3>What the model relies on</h3>
-      <p className="muted">How much the R² score drops when one input is shuffled.</p>
-      {/* A list with the value beside every bar, so it also reads as text. */}
-      <ul className="bars">
-        {info.feature_importance.map(({ feature, importance }) => (
-          <li key={feature} title={`${FEATURE_LABELS[feature]}: ${importance.toFixed(3)}`}>
-            <span>{FEATURE_LABELS[feature]}</span>
-            <span className="track" aria-hidden="true">
-              <span className="bar" style={{ width: `${Math.max(0, (importance / largest) * 100)}%` }} />
-            </span>
-            <span className="number">{importance.toFixed(2)}</span>
-          </li>
-        ))}
-      </ul>
+      </div>
     </>
+  );
+}
+
+// A list with the value beside every bar, so it also reads as text.
+function Bars({ rows, largest }) {
+  return (
+    <ul className="bars">
+      {rows.map(({ label, value, text, quiet }) => (
+        <li key={label}>
+          <span>{label}</span>
+          <span className="track" aria-hidden="true">
+            <span
+              className={quiet ? "bar quiet" : "bar"}
+              style={{ width: `${Math.max(0, (value / largest) * 100)}%` }}
+            />
+          </span>
+          <span className="number">{text}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

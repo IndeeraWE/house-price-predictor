@@ -25,12 +25,14 @@ house-price-predictor/
 │   │   ├── predictor.py     Loads the model and predicts
 │   │   └── config.py        Paths and settings
 │   ├── ml/train.py          Trains and scores the model
+│   ├── ml/export_map.py     Creates the price map data for the website
 │   ├── models/              The saved model and its scores
 │   ├── tests/               API tests
 │   └── requirements*.txt
 ├── frontend/
 │   └── src/
-│       ├── components/      Form, result, history, model information
+│       ├── components/      Map, form, result, history, model information
+│       ├── data/            Median prices drawn on the map
 │       ├── hooks/           Prediction history, saved in the browser
 │       ├── services/api.js  HTTP calls to the backend
 │       ├── utils/           Input definitions and formatting
@@ -72,6 +74,7 @@ virtual environment active:
 
 ```bash
 python -m ml.train    # downloads the data, trains, saves to models/
+python -m ml.export_map  # rebuilds the website's price map (optional)
 pytest                # runs the API tests
 ```
 
